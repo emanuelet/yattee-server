@@ -4,7 +4,7 @@ ARG POT_PROVIDER=bundled
 # Build the bgutil POT provider server (needs node >= 22; final image ships the
 # node binary from this stage). Version must match the pip plugin pin in
 # requirements.txt (bgutil-ytdlp-pot-provider).
-FROM node:24-bookworm-slim AS pot-builder
+FROM node:26-bookworm-slim AS pot-builder
 ARG POT_PROVIDER_VERSION=1.3.2
 ADD https://github.com/Brainicism/bgutil-ytdlp-pot-provider/archive/refs/tags/${POT_PROVIDER_VERSION}.tar.gz /tmp/pot.tar.gz
 RUN mkdir -p /build \
