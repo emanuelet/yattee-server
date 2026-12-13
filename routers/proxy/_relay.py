@@ -327,7 +327,7 @@ async def _stream_chunked_with_retry(
 # --- Endpoint ---------------------------------------------------------------
 
 
-@router.get("/relay")
+@router.api_route("/relay", methods=["GET", "HEAD"])
 async def relay(
     request: Request,
     url: str,
@@ -482,6 +482,14 @@ async def relay(
         response_headers["content-type"] = ct
 
     await meta.aclose()
+
+    # Players probe with HEAD before playing. The meta probe already gave us
+    # everything the headers need, so don't pull any of the media. An empty
+    # stream (not a bare Response) avoids claiming "content-length: 0" when
+    # the total is unknown.
+    if request.method == "HEAD":
+        await client.aclose()
+        return StreamingResponse(iter(()), status_code=response_status, headers=response_headers)
 
     async def body_iter():
         try:

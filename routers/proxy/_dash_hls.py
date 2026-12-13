@@ -465,7 +465,7 @@ def _check(sig_subject: str, sig: str, exp: int) -> None:
         raise HTTPException(status_code=403, detail="Invalid signature")
 
 
-@router.get("/dash-hls/master")
+@router.api_route("/dash-hls/master", methods=["GET", "HEAD"])
 async def dash_hls_master(
     request: Request, v: str, h: int, sig: str, exp: int, fps: Optional[int] = None, relay: int = 0
 ):
@@ -489,7 +489,7 @@ async def dash_hls_master(
     return Response(content=body, media_type=HLS_MIME, headers={"cache-control": "no-store"})
 
 
-@router.get("/dash-hls/media")
+@router.api_route("/dash-hls/media", methods=["GET", "HEAD"])
 async def dash_hls_media(request: Request, url: str, sig: str, exp: int, relay: int = 0):
     _check(url, sig, exp)
     if not is_safe_url(url):
