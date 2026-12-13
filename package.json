@@ -4,11 +4,11 @@
     "postinstall": "node scripts/copy-vendor.js"
   },
   "dependencies": {
-    "@videojs/cdn": "10.2.0",
-    "alpinejs": "3.17.5"
+    "@videojs/cdn": "10.9.0",
+    "alpinejs": "3.17.6"
   },
   "devDependencies": {
-    "@tailwindcss/cli": "^4.3.3",
-    "tailwindcss": "^4.3.3"
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
   }
 }
